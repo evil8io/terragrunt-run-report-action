@@ -12,7 +12,12 @@
       "versioningTemplate": "semver"
     }
   ],
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "group:allNonMajor", "local>evil8io/.github//renovate/automerge-non-major"],
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver",
+    "group:allNonMajor",
+    "local>evil8io/.github//renovate/automerge-non-major"
+  ],
   "labels": ["renovate"],
   "lockFileMaintenance": {
     "enabled": true
@@ -24,8 +29,9 @@
       "rangeStrategy": "pin"
     },
     {
-      "description": "Wait 1 day after an npm release before the update. At install time, pnpm rejects a lockfile entry that is younger than its default minimumReleaseAge of 1 day. The install step in CI then fails.",
+      "description": "Wait 1 day after an npm release before a major update. The preset waits 3 days before the other updates. At install time, pnpm rejects a lockfile entry that is younger than its default minimumReleaseAge of 1 day. The install step in CI then fails.",
       "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "1 day"
     },
     {
