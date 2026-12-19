@@ -3,9 +3,7 @@ name: e2e
 on:
   pull_request:
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: e2e-${{ github.event.pull_request.number }}
@@ -14,6 +12,10 @@ concurrency:
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
     strategy:
       fail-fast: false
       matrix:
@@ -53,7 +55,7 @@ jobs:
         env:
           E2E_PHASE: 1
         run: |
-          terragrunt run --all --report-file report-init-1.json --report-format json -- init -no-color 2>&1 | tee init-1.log; exit ${PIPESTATUS[0]}
+          terragrunt run --all --report-file report-init-1.json --report-format json -- init -no-color 2>&1 | tee init-1.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 1, init report
         id: init-1
@@ -71,7 +73,7 @@ jobs:
         env:
           E2E_PHASE: 1
         run: |
-          terragrunt run --all --report-file report-validate-1.json --report-format json -- validate -no-color 2>&1 | tee validate-1.log; exit ${PIPESTATUS[0]}
+          terragrunt run --all --report-file report-validate-1.json --report-format json -- validate -no-color 2>&1 | tee validate-1.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 1, validate report
         id: validate-1
@@ -96,7 +98,7 @@ jobs:
         continue-on-error: true
         run: |
           terragrunt run --all --json-out-dir plans-2 --report-file report-plan-2.json --report-format json \
-            -- plan -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-concise -json-into=plan.json' || '' }} 2>&1 | tee plan-2.log; exit ${PIPESTATUS[0]}
+            -- plan -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-concise -json-into=plan.json' || '' }} 2>&1 | tee plan-2.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 2, plan report
         id: plan-2
@@ -118,7 +120,7 @@ jobs:
         continue-on-error: true
         run: |
           terragrunt run --all --report-file report-apply-2.json --report-format json \
-            -- apply -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-json-into=apply.json' || '' }} 2>&1 | tee apply-2.log; exit ${PIPESTATUS[0]}
+            -- apply -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-json-into=apply.json' || '' }} 2>&1 | tee apply-2.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 2, apply report
         id: apply-2
@@ -139,7 +141,7 @@ jobs:
         continue-on-error: true
         run: |
           terragrunt run --all --json-out-dir plans-3 --report-file report-plan-3.json --report-format json \
-            -- plan -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-concise -json-into=plan.json' || '' }} 2>&1 | tee plan-3.log; exit ${PIPESTATUS[0]}
+            -- plan -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-concise -json-into=plan.json' || '' }} 2>&1 | tee plan-3.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 3, plan report
         id: plan-3
@@ -161,7 +163,7 @@ jobs:
         continue-on-error: true
         run: |
           terragrunt run --all --log-format=json --json-out-dir plans-3-json --report-file report-plan-3-json.json --report-format json \
-            -- plan -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-concise -json-into=plan.json' || '' }} 2>&1 | tee plan-3-json.log; exit ${PIPESTATUS[0]}
+            -- plan -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-concise -json-into=plan.json' || '' }} 2>&1 | tee plan-3-json.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 3, plan report of the JSON log format
         id: plan-3-json
@@ -183,7 +185,7 @@ jobs:
         continue-on-error: true
         run: |
           terragrunt run --all --report-file report-apply-3.json --report-format json \
-            -- apply -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-json-into=apply.json' || '' }} 2>&1 | tee apply-3.log; exit ${PIPESTATUS[0]}
+            -- apply -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-json-into=apply.json' || '' }} 2>&1 | tee apply-3.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 3, apply report
         id: apply-3
@@ -204,7 +206,7 @@ jobs:
         continue-on-error: true
         run: |
           terragrunt run --all --report-file report-destroy-4.json --report-format json \
-            -- destroy -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-json-into=destroy.json' || '' }} 2>&1 | tee destroy-4.log; exit ${PIPESTATUS[0]}
+            -- destroy -no-color -compact-warnings ${{ matrix.tf == 'opentofu' && '-json-into=destroy.json' || '' }} 2>&1 | tee destroy-4.log; exit "${PIPESTATUS[0]}"
 
       - name: Phase 4, destroy report
         id: destroy-4

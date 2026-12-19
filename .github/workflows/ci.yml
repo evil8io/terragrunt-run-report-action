@@ -16,6 +16,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,12 +31,14 @@ jobs:
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ steps.mise.outputs.version }}
-          install_args: node pnpm
+          install_args: node pnpm github:jdx/arbitre shellcheck prek
           cache: true
 
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm lint
+
+      - run: prek run --all-files --show-diff-on-failure
 
       - run: pnpm typecheck
 
