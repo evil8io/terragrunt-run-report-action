@@ -7,13 +7,15 @@ on:
 
 concurrency: release-please
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - id: release
         uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
@@ -44,7 +46,7 @@ jobs:
         with:
           version: ${{ steps.mise.outputs.version }}
           install_args: node pnpm
-          cache: true
+          cache: false
 
       - if: steps.release.outputs.prs_created == 'true'
         run: |
