@@ -12,7 +12,12 @@
       "versioningTemplate": "semver"
     }
   ],
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "group:allNonMajor"],
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver",
+    "group:allNonMajor",
+    "local>evil8io/.github//renovate/automerge-non-major"
+  ],
   "labels": ["renovate"],
   "lockFileMaintenance": {
     "enabled": true
@@ -24,8 +29,9 @@
       "rangeStrategy": "pin"
     },
     {
-      "description": "Wait 1 day after an npm release before the update. At install time, pnpm rejects a lockfile entry that is younger than its default minimumReleaseAge of 1 day. The install step in CI then fails.",
+      "description": "Wait 1 day after an npm release before a major update. The preset waits 3 days before the other updates. At install time, pnpm rejects a lockfile entry that is younger than its default minimumReleaseAge of 1 day. The install step in CI then fails.",
       "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "1 day"
     },
     {
@@ -35,10 +41,9 @@
       "matchManagers": ["npm"]
     },
     {
-      "description": "Put mise in its own group. Wait 3 days after a mise release before the update.",
+      "description": "Put mise in its own group.",
       "groupName": "mise",
-      "matchDepNames": ["jdx/mise"],
-      "minimumReleaseAge": "3 days"
+      "matchDepNames": ["jdx/mise"]
     },
     {
       "description": "Keep TypeScript below 7 until typescript-eslint supports it, see https://github.com/typescript-eslint/typescript-eslint/issues/10940.",
