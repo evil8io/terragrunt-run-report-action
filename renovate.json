@@ -12,7 +12,7 @@
       "versioningTemplate": "semver"
     }
   ],
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "group:allNonMajor"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "group:allNonMajor", "local>evil8io/.github//renovate/automerge-non-major"],
   "labels": ["renovate"],
   "lockFileMaintenance": {
     "enabled": true
@@ -35,10 +35,9 @@
       "matchManagers": ["npm"]
     },
     {
-      "description": "Put mise in its own group. Wait 3 days after a mise release before the update.",
+      "description": "Put mise in its own group.",
       "groupName": "mise",
-      "matchDepNames": ["jdx/mise"],
-      "minimumReleaseAge": "3 days"
+      "matchDepNames": ["jdx/mise"]
     },
     {
       "description": "Keep TypeScript below 7 until typescript-eslint supports it, see https://github.com/typescript-eslint/typescript-eslint/issues/10940.",
