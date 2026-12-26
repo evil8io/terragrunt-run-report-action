@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.6.8](https://github.com/evil8io/terragrunt-run-report-action/compare/v0.6.7...v0.6.8) (2026-12-26)
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#94](https://github.com/evil8io/terragrunt-run-report-action/issues/94)) ([57ce759](https://github.com/evil8io/terragrunt-run-report-action/commit/57ce75939d6a3de288f97e5b38d51116f9322a30))
+* **deps:** update all non-major dependencies ([#88](https://github.com/evil8io/terragrunt-run-report-action/issues/88)) ([ae4cb1e](https://github.com/evil8io/terragrunt-run-report-action/commit/ae4cb1e380c15f513eb10851447a82ed126aae3a))
+* **deps:** update dependency jdx/mise to v2026.12.10 ([#87](https://github.com/evil8io/terragrunt-run-report-action/issues/87)) ([f5e96d1](https://github.com/evil8io/terragrunt-run-report-action/commit/f5e96d1f5b5b48ce072840fd57c50e9f610fa34c))
+* **deps:** update dependency jdx/mise to v2026.12.11 ([#93](https://github.com/evil8io/terragrunt-run-report-action/issues/93)) ([f12e9b4](https://github.com/evil8io/terragrunt-run-report-action/commit/f12e9b462004271fe720cb598498fbd3512fbad9))
+* **deps:** update dependency jdx/mise to v2026.12.12 ([#95](https://github.com/evil8io/terragrunt-run-report-action/issues/95)) ([b88650c](https://github.com/evil8io/terragrunt-run-report-action/commit/b88650c7a31c9f2c0509a16b1443ecb143613106))
+* **deps:** update dependency jdx/mise to v2026.12.13 ([#96](https://github.com/evil8io/terragrunt-run-report-action/issues/96)) ([5bf0319](https://github.com/evil8io/terragrunt-run-report-action/commit/5bf0319733761d91773267a9a6a1b665ba3a2d49))
+* **deps:** update dependency jdx/mise to v2026.12.14 ([#97](https://github.com/evil8io/terragrunt-run-report-action/issues/97)) ([9b9608b](https://github.com/evil8io/terragrunt-run-report-action/commit/9b9608bb418d196f7489efa6c5c21598eeaeea23))
+* **deps:** update dependency jdx/mise to v2026.12.15 ([#99](https://github.com/evil8io/terragrunt-run-report-action/issues/99)) ([0cee8a7](https://github.com/evil8io/terragrunt-run-report-action/commit/0cee8a7b5fcc4a08671a5897c5bd737c127f7d89))
+* **deps:** update dependency opentofu to v1.13.13 ([#101](https://github.com/evil8io/terragrunt-run-report-action/issues/101)) ([63ba62b](https://github.com/evil8io/terragrunt-run-report-action/commit/63ba62b0b4e504c835aad299d2254b5ccbce6a01))
+* **deps:** update dependency prek to v0.6.2 ([#98](https://github.com/evil8io/terragrunt-run-report-action/issues/98)) ([7ae28c3](https://github.com/evil8io/terragrunt-run-report-action/commit/7ae28c3d737eb81fae25b464b6ecd74dc4d0beed))
+* **deps:** update dependency typescript-eslint to v8.77.0 ([#100](https://github.com/evil8io/terragrunt-run-report-action/issues/100)) ([dfe3dc7](https://github.com/evil8io/terragrunt-run-report-action/commit/dfe3dc78c96b96193107d1a3478fef4f04cf47f1))
+* **renovate:** merge non-major updates after the checks pass, and remove the 3-day wait ([#91](https://github.com/evil8io/terragrunt-run-report-action/issues/91)) ([a5a4ff1](https://github.com/evil8io/terragrunt-run-report-action/commit/a5a4ff1a4431a3755607a0a97296c82a314dbe6f))
+* **renovate:** turn off the dependency dashboard ([#92](https://github.com/evil8io/terragrunt-run-report-action/issues/92)) ([1d5f329](https://github.com/evil8io/terragrunt-run-report-action/commit/1d5f329c8ddb1ec3c0cff3641b13f366a8262492))
+
 ## [0.6.7](https://github.com/evil8io/terragrunt-run-report-action/compare/v0.6.6...v0.6.7) (2026-12-16)
 
 
