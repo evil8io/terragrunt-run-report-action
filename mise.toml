@@ -5,7 +5,7 @@ opentofu = "1.13.13"
 terraform = "1.17.3"
 terragrunt = "1.2.4"
 jq = "1.8.2"
-"github:jdx/arbitre" = "3.1.0"
+"github:jdx/arbitre" = "3.2.0"
 prek = "0.6.2"
 shellcheck = "0.12.0"
 
