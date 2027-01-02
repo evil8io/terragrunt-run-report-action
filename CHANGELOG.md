@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.9](https://github.com/evil8io/terragrunt-run-report-action/compare/v0.6.8...v0.6.9) (2027-01-02)
+
+
+### Miscellaneous Chores
+
+* **deps:** update all non-major dependencies ([#109](https://github.com/evil8io/terragrunt-run-report-action/issues/109)) ([fd81c78](https://github.com/evil8io/terragrunt-run-report-action/commit/fd81c78ad4a977310b385730736a6f6cdd58d542))
+* **deps:** update all non-major dependencies ([#113](https://github.com/evil8io/terragrunt-run-report-action/issues/113)) ([616318a](https://github.com/evil8io/terragrunt-run-report-action/commit/616318a1ab5e3a9aa59f53979415f464a1df6161))
+* **deps:** update dependency jdx/mise to v2026.12.20 ([#110](https://github.com/evil8io/terragrunt-run-report-action/issues/110)) ([bbe413a](https://github.com/evil8io/terragrunt-run-report-action/commit/bbe413ae6e911da33c72629f0c6897769016ef20))
+* **deps:** update dependency jdx/mise to v2026.12.21 ([#112](https://github.com/evil8io/terragrunt-run-report-action/issues/112)) ([0befb64](https://github.com/evil8io/terragrunt-run-report-action/commit/0befb647e0aa0fa16b75a9ced315cf0d92d2452f))
+* **deps:** update dependency jdx/mise to v2026.12.22 ([#115](https://github.com/evil8io/terragrunt-run-report-action/issues/115)) ([b8a862e](https://github.com/evil8io/terragrunt-run-report-action/commit/b8a862eca55fce9b2a9ccbbf26d83d1522dd812b))
+
 ## [0.6.8](https://github.com/evil8io/terragrunt-run-report-action/compare/v0.6.7...v0.6.8) (2026-12-29)
 
 
